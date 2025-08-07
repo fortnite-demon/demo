@@ -1,0 +1,2 @@
+{{- define "ollama.podTemplate" }}
+{{- end }}

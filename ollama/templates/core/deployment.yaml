@@ -1,0 +1,20 @@
+{{- if eq .Values.ollama.image.tag "latest" }}
+  {{- fail "\n\n  [\033[31mERROR\033[m: It is not recommended to use the latest tag" }}
+{{- end }}
+---
+apiVersion: v1
+kind: Deployment
+metadata:
+  name: {{ include "ollama.server" . }}
+  namespace: {{ include "ollama.namespace" . }}
+  labels:
+    {{- include "ollama.labels" (dict "context" $ "local" .Values.ollama) | nindent 4 }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "ollama.selectorLabels" . | indent 6 }}
+  metadata:
+    labels:
+      {{- include "ollama.labels" (dict "context" $ "local" .Values.ollama) | nindent 6 }}
+    spec:
+      template: {{ template "ollama.podTemplate" . }}

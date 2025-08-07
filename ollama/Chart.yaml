@@ -1,0 +1,14 @@
+name: ollama
+description: Ollama is an open-source tool that simplifies running large language models locally.
+appVersion: "v0.11.3"
+version: 1.0.0
+sources:
+  - https://github.com/ollama/ollama
+maintainers:
+  - name: Peoples from Earth planet
+apiVersion: v2
+keywords:
+  - ai
+  - ollama
+  - llm
+type: application

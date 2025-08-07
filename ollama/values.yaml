@@ -1,0 +1,29 @@
+## @param fullNameOverride Override fully qualified chart name
+fullNameOverride: ""
+
+## @param nameOverride Override default chart name
+nameOverride: ""
+
+## @param namespace Namespace to deploy resources
+namespace: ""
+
+
+## @section global Global settings for all resources
+##
+global:
+  labels: {}
+  annotations: {}
+
+
+## @section ollama Settings for Ollama server
+##
+ollama:
+  labels: {}
+  annotations: {}
+
+  image:
+    tag: v0.11.3
+    registry: docker.io
+    sha: ""
+    repository: ollama/ollama
+
