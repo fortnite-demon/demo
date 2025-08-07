@@ -1,0 +1,33 @@
+#cloud-config
+
+package_update: true
+package_upgrade: true
+%{ if packages != "" ~}
+packages:
+${packages}
+%{~ endif ~}
+
+users:
+- name: ${admin_name}
+  sudo: 'ALL=(ALL:ALL) NOPASSWD:ALL'
+  shell: /bin/bash
+  ssh_authorized_keys:
+    - ${admin_ssh_public_key}
+%{ if users != "" ~}
+${users}
+%{~ endif ~}
+
+runcmd:
+%{ if runcmd != "" ~}
+${runcmd}
+%{~ endif ~}
+- |
+  gitlab-runner register --token ${runner_register_token} \
+  %{~ for key, val in runner_register_args ~}
+    --${key} ${val} \
+  %{~ endfor ~}
+    --non-interactive
+
+%{ if additional_config != "" ~}
+${additional_config}
+%{~ endif ~}
